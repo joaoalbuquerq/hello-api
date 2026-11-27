@@ -1,0 +1,37 @@
+# Só para testar localmente, ANTES de ir para o Kubernetes.
+# Repare que as mesmas variáveis daqui é que você vai colocar no ConfigMap e no Secret.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: hellodb
+      POSTGRES_USER: hello
+      POSTGRES_PASSWORD: hello123
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hello -d hellodb"]
+      interval: 3s
+      retries: 10
+
+  app:
+    build: .
+    image: hello-counter:1.0
+    ports:
+      - "8080:8080"
+    environment:
+      # seriam do ConfigMap
+      APP_GREETING: "Hello do docker compose!"
+      LOG_LEVEL: info
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: hellodb
+      # seriam do Secret
+      DB_USER: hello
+      DB_PASSWORD: hello123
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
