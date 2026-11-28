@@ -1,0 +1,23 @@
+apiVersion: v1 
+kind: Pod
+
+metadata: 
+  labels: 
+    app: postgres
+    
+  name: postgres
+
+spec: 
+  containers:
+  - name: postgres
+    image: postgres:16
+    ports:
+    - containerPort: 5432
+    env: 
+      - name: POSTGRES_DB
+        value: hellodb
+      - name: POSTGRES_USER
+        value: hello
+      - name: POSTGRES_PASSWORD
+        value: hello123
+      
