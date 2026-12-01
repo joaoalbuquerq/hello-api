@@ -15,7 +15,7 @@ spec:
     - containerPort: 8080
     env:
       - name: DB_HOST
-        value: '10.108.106.211'
+        value: postgres-service
       - name: DB_PORT
         value: '5432'
       - name: DB_NAME 
