@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata: 
+  name: configmap-hello-counter 
+
+data: 
+  DB_HOST: "postgres-service"
+  DB_PORT: "5432"
+  DB_NAME: "hellodb"
+  SERVER_PORT: "8080" 
+  APP_GREETING: "eu to gerando no kubernetes!"
+  LOG_LEVEL: "info"
