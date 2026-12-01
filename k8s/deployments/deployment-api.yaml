@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: deployment-hello-counter 
+  labels: #label do proprio deployment (como ele será achado)
+    app: dp-hello-counter
+
+spec: 
+  replicas: 4
+  selector: #informa quais PODS serão usados
+    matchLabels: 
+      app: hello-counter
+
+  template: #os labels que os pods vão nascer
+    metadata:
+      labels:
+        app: hello-counter
+    spec: 
+      containers:
+        - name: hello-counter 
+          image: hello-counter:1.0 
+          ports:
+            - containerPort: 8080
+          env:
+          - name: DB_HOST
+            value: postgres-service
+          - name: DB_PORT
+            value: '5432'
+          - name: DB_NAME 
+            value: hellodb
+          - name: DB_USER
+            value: hello 
+          - name: DB_PASSWORD
+            value: hello123
